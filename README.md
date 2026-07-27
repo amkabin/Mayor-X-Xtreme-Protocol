@@ -1,132 +1,166 @@
-# 🚀 Scalper Hyper One
+# 🥇 Mayor X Xtreme Protocol
 
 ![MT5](https://img.shields.io/badge/Platform-MetaTrader%205-blue)
 ![MQL5](https://img.shields.io/badge/Language-MQL5-orange)
-![Version](https://img.shields.io/badge/Version-1.0.0-green)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+![Version](https://img.shields.io/badge/Version-1.0-green)
+![License](https://img.shields.io/badge/License-Free-brightgreen)
+![Instrument](https://img.shields.io/badge/Instrument-XAUUSD-yellow)
+![Timeframe](https://img.shields.io/badge/Timeframe-M1-red)
 
-> High-frequency scalper Expert Advisor for MetaTrader 5. Engineered for low-latency execution, tight-spread environments, and rapid trade management on M1/M5 timeframes.
+> **Hyper-Scalper for MT5** — A precision-engineered gold scalping Expert Advisor with built-in recovery logic. Designed for M1 execution on XAUUSD with zero-spread brokers.
+
+> 📢 Follow updates & get more free bots: **@forexrobot5**
 
 ---
 
 ## 📖 Overview
 
-**Scalper Hyper One** is a tick-optimized scalping EA designed to capture small, high-probability price movements with strict risk controls. It features dynamic spread filtering, session-aware execution, smart trailing logic, and built-in protection against slippage and high-impact news.
+**Mayor X Xtreme Protocol** is a high-frequency scalping EA built exclusively for **XAUUSD (Gold)** on the **M1 timeframe**. It combines rapid trade turnover with an intelligent recovery mechanism to manage adverse price movements, all while keeping strict controls on spread, stop-loss, and lot sizing.
 
-✅ No Martingale | ✅ No Grid | ✅ Strict SL/TP | ✅ ECN Optimized
+✅ Gold Optimized  
+✅ Scalping + Recovery  
+✅ Zero-Spread Broker Ready  
+✅ Low Minimum Deposit ($50)  
+✅ 100% Free  
 
 ---
 
 ## ⚡ Key Features
 
-- **Tick-Level Execution:** Optimized order routing for sub-second entries/exits
-- **Dynamic Spread & Slippage Filter:** Skips trades when conditions exceed thresholds
-- **Advanced Risk Management:** Fixed lot, % risk per trade, max daily drawdown limit
-- **Smart Exit Logic:** Trailing stop, breakeven trigger, partial close options
-- **Session & Volatility Filters:** Trades only during optimal liquidity windows
-- **News Filter (Optional):** Blocks trading around high-impact events via WebRequest
-- **VPS Ready:** Designed for ≤5ms latency environments
-- **Fully Configurable:** All parameters exposed via MT5 inputs + preset `.set` files
+- 🎯 **Flash Take-Profit System** — Captures micro-movements with $1 default TP for rapid turnover
+- 🛡️ **Tight Safety Stop-Loss** — $6 default SL keeps risk contained per trade
+- 🔄 **Aggressive Recovery Engine** — Re-entry logic refreshes every 5 seconds to manage drawdown
+- 📏 **Dynamic Gap Filter** — $15 spacing between entries prevents overexposure
+- 🚦 **Spread Protection** — Blocks trades when spread exceeds threshold (default 3000 points / $0.30)
+- 🆔 **Magic Number Isolation** — Runs safely alongside other EAs (`880022`)
+- ⚙️ **Fully Optimizable** — All key inputs exposed for MT5 Strategy Tester
 
 ---
 
-## 🖥️ Requirements & Setup
+## 🖥️ Requirements
 
-| Requirement              | Recommendation                          |
-|--------------------------|------------------------------------------|
-| **Platform**             | MetaTrader 5 (Build 3800+)              |
-| **Broker Type**          | ECN / RAW / Zero Spread                 |
-| **Max Spread**           | ≤ 1.0 pip (major pairs)                 |
-| **Leverage**             | 1:100 or higher                         |
-| **Account Type**         | Hedging or Netting (select in inputs)   |
-| **VPS**                  | Recommended (≤5ms to broker server)     |
-| **MT5 Settings**         | `Enable Algo Trading` ✅<br>`Allow DLL imports` (if used) ✅<br>`Allow WebRequest` (for news filter) ✅ |
+| Requirement          | Recommendation                          |
+|----------------------|------------------------------------------|
+| **Platform**         | MetaTrader 5 (latest build)             |
+| **Instrument**       | **XAUUSD (Gold) ONLY**                  |
+| **Timeframe**        | **M1**                                  |
+| **Broker Type**      | **Zero Spread / Raw Spread** (required) |
+| **Minimum Deposit**  | **$50 USD**                             |
+| **Leverage**         | **1:400 or higher**                     |
+| **Account Type**     | Hedging                                 |
+| **VPS**              | Recommended for 24/5 operation          |
+| **MT5 Settings**     | `Enable Algo Trading` ✅                |
+
+⚠️ **This EA is designed for Gold only.** Do not run on forex pairs, indices, or crypto — results are not guaranteed and behavior is untested.
 
 ---
 
 ## 📦 Installation
 
-1. Download `ScalperHyperOne.ex5` (or `.mq5` if compiling)
+1. Download the package: `Hyper-Scalper for Mt5 by + sets '
 2. Open MT5 → `File` → `Open Data Folder`
-3. Navigate to `MQL5/Experts/` and paste the file
-4. Open **MetaEditor**, compile (if using `.mq5`), and close
-5. Restart MT5 or refresh the Navigator panel
-6. Drag `Scalper Hyper One` onto your chart (M1 or M5 recommended)
-7. Load the appropriate `.set` file via the `Inputs` tab
-8. Enable `AutoTrading` and verify the smiley icon appears
-
-📁 Preset files are included in the `/Presets` folder. Always test on a demo account first.
-
----
-
-## ⚙️ Input Parameters (Core)
-
-| Parameter                | Default   | Description                                  |
-|--------------------------|-----------|----------------------------------------------|
-| `LotType`                | Fixed     | `Fixed` or `PercentRisk`                     |
-| `LotSize`                | 0.01      | Fixed lot size per trade                     |
-| `RiskPercent`            | 1.0       | % of balance risked per trade (if % mode)    |
-| `MaxSpreadPoints`        | 10        | Max allowed spread to open trades            |
-| `MaxSlippagePoints`      | 3         | Max slippage tolerated on execution          |
-| `TakeProfitPoints`       | 80        | TP distance in points                        |
-| `StopLossPoints`         | 60        | SL distance in points                        |
-| `TrailingStopPoints`     | 30        | Distance to trail stop                       |
-| `BreakevenTriggerPoints` | 40        | Profit in points to move SL to entry         |
-| `TradeSessions`          | London+NY | Active sessions (comma-separated)            |
-| `UseNewsFilter`          | false     | Enable WebRequest news blocking              |
-| `MaxDailyDrawdownPct`    | 3.0       | Stops trading if daily DD exceeds this %     |
-
-🔹 *Full parameter list available in the EA inputs. Recommended presets override defaults for specific pairs.*
+3. Copy `Mayor X Xtreme Protocol.ex5` into `MQL5/Experts/`
+4. Copy `Gold M1 Safe Set.set` into `MQL5/Presets/`
+5. Restart MT5 or refresh the **Navigator** panel
+6. Open a **XAUUSD M1 chart**
+7. Drag **Mayor X Xtreme Protocol** onto the chart
+8. In the **Inputs** tab → click **Load** → select `Gold M1 Safe Set.set`
+9. Enable **AutoTrading** (top toolbar) — confirm the smiley face 😊 appears on the chart
 
 ---
 
-## 📊 Performance & Testing
+## ⚙️ Default Preset — `Gold M1 Safe Set`
 
-| Pair      | Timeframe | Test Period     | Initial Deposit | Max DD | Profit Factor | Win Rate |
-|-----------|-----------|-----------------|-----------------|--------|---------------|----------|
-| EURUSD    | M1        | [YYYY.MM-DD]    | $1,000          | [x]%   | [x.xx]        | [xx]%    |
-| GBPUSD    | M1        | [YYYY.MM-DD]    | $1,000          | [x]%   | [x.xx]        | [xx]%    |
-| XAUUSD    | M5        | [YYYY.MM-DD]    | $1,000          | [x]%   | [x.xx]        | [xx]%    |
+| Parameter          | Value  | Description                                     |
+|--------------------|--------|-------------------------------------------------|
+| `Lots`             | 0.01   | Base lot size per trade                         |
+| `Gap_USD`          | 15.0   | Minimum $ gap between trade entries             |
+| `StopLoss_USD`     | 6.0    | Stop-loss distance in USD                       |
+| `FlashTP_USD`      | 1.0    | Take-profit target for fast turnover            |
+| `RefreshSeconds`   | 5      | Recovery cycle refresh rate                     |
+| `MaxSpreadPoints`  | 3000   | Max allowed spread (points) — skips if higher   |
+| `MagicNumber`      | 880022 | Unique trade identifier                         |
 
-📈 Live/Forward Test: [Myfxbook/FXBlue Link]  
-📉 Backtest Reports: `/Backtests` folder (99.9% tick quality, variable spread, commission & slippage modeled)
-
-⚠️ *Results vary by broker, latency, spread, and market conditions. Always forward-test before live deployment.*
+📁 Preset file: **`Gold M1 Safe Set.set`** (included in the package)
 
 ---
 
-## ⚠️ Important Notes & Limitations
+## 🔬 Strategy Tester Optimization Ranges
 
-- Requires a true ECN/RAW broker with fast execution & low commissions
-- Not designed for high-spread, market-maker, or dealing-desk brokers
-- Avoid running during major news releases unless `UseNewsFilter` is enabled
-- Performance degrades significantly with >5ms VPS latency or wide spreads
-- This EA does **not** use martingale, grid, or averaging logic
-- Always start with minimum lots on a demo account
+If you want to optimize the EA for your own broker's conditions, here are the tested ranges:
+
+| Variable                     | Start  | Step   | Stop  |
+|------------------------------|--------|--------|-------|
+| Lots                         | 0.01   | 0.001  | 0.1   |
+| Tighter gap for more trades  | 0.15   | 0.015  | 1.5   |
+| Tight safety                 | 0.5    | 0.05   | 5.0   |
+| $1.00 Target for fast turnover | 1.0  | 0.1    | 10.0  |
+| Aggressive recovery          | 5      | 1      | 50    |
+| $0.20 Max Spread             | 200    | 1      | 2000  |
+| MagicNumber                  | 880022 | 1      | 8800220|
+
+---
+
+## 📊 Backtest Results
+
+Backtest reports are included in the package:
+
+- 📄 **Full HTML Report:** `ReportTester-201833983.html`
+- 📈 **Equity Graph:** `TesterGraphReport2026.07.27.png`
+- 📊 **Summary Charts:** `ReportTester-201833983.png`, `-holding.png`, `-hst.png`, `-mfemae.png`
+
+> Open the HTML report in your browser for the complete performance breakdown including profit factor, drawdown, win rate, and trade distribution.
+
+⚠️ *Past performance is not indicative of future results. Always run your own backtests on your broker's data before going live.*
+
+---
+
+## 💡 Recommended Usage Tips
+
+- ✅ Start with the **default preset** on a demo account for at least 1 week
+- ✅ Use a **VPS** with low latency to your broker (< 20ms ideal)
+- ✅ Ensure your broker offers **true zero-spread** conditions on XAUUSD
+- ✅ Monitor your first live trades closely
+- ❌ Do NOT increase lot size until you fully understand the recovery behavior
+- ❌ Do NOT run during major news events (NFP, FOMC, CPI) unless you accept the risk
+- ❌ Do NOT use on standard/wide-spread accounts
+
+---
+
+## ⚠️ Risk Disclaimer
+
+Trading gold, forex, and other leveraged instruments carries a **high level of risk** and may not be suitable for all investors. The **Mayor X Xtreme Protocol** Expert Advisor is provided **free of charge** and is intended for educational and testing purposes.
+
+- Past backtest and live performance is **not indicative** of future results
+- Recovery-based strategies carry **inherent drawdown risk** during trending markets
+- The developer and distributor accept **no liability** for financial losses
+- Always trade with capital you can **afford to lose**
+- Consult a **licensed financial advisor** before deploying automated strategies live
+
+**By using this EA, you accept full responsibility for all trading outcomes.**
 
 ---
 
 ## 📜 License
 
-This project is licensed under the **[MIT License](LICENSE)** (or specify your own).  
-You are free to use, modify, and distribute this EA for personal or commercial purposes, provided the original license and disclaimer are retained.
+This Expert Advisor is distributed **FREE** for personal and commercial trading use.  
+Redistribution is permitted provided original credits and disclaimers are retained.
 
 ---
 
-## ⚖️ Risk Disclaimer
+## 📬 Support & Community
 
-Trading foreign exchange, CFDs, and other leveraged instruments carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. **Scalper Hyper One** is provided for educational and testing purposes only. The developers assume no responsibility for financial losses, platform errors, broker execution issues, or misuse of this software. Always trade with capital you can afford to lose and consult a licensed financial advisor before deploying automated strategies live.
-
----
-
-## 🛠️ Support & Contributing
-
-- 🐛 Report bugs or request features via [GitHub Issues](../../issues)
-- 💬 Community & Updates: [Telegram/Discord/Email Placeholder]
-- 📖 Documentation & Presets: `/Docs` & `/Presets` folders
-- 🤝 Pull requests welcome. Please follow MQL5 coding standards and include test notes.
+- 🐛 **Bug Reports:** Open a [GitHub Issue](../../issues)
 
 ---
 
-© [Year] [Your Name/Company]. All rights reserved.  
-Built with ❤️ using MQL5 for MetaTrader 5.
+## 🙏 Credits
+
+Developed & distributed by **amkabin**  
+Built with ❤️ using **MQL5** for **MetaTrader 5**
+
+⭐ **If this EA helps you, please star this repository and share with fellow traders!**
+
+---
+
+© 2026 @forexrobot5 — All rights reserved.
