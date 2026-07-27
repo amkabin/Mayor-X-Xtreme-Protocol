@@ -3,13 +3,13 @@
 ![MT5](https://img.shields.io/badge/Platform-MetaTrader%205-blue)
 ![MQL5](https://img.shields.io/badge/Language-MQL5-orange)
 ![Version](https://img.shields.io/badge/Version-1.0-green)
-![License](https://img.shields.io/badge/License-Free-brightgreen)
+![License](https://img.shields.io/badge/License-Free%20Personal%20Use-brightgreen)
 ![Instrument](https://img.shields.io/badge/Instrument-XAUUSD-yellow)
 ![Timeframe](https://img.shields.io/badge/Timeframe-M1-red)
 
 > **Hyper-Scalper for MT5** — A precision-engineered gold scalping Expert Advisor with built-in recovery logic. Designed for M1 execution on XAUUSD with zero-spread brokers.
 
-> 📢 Follow updates & get more free bots: **@forexrobot5**
+> 📢 Follow updates & get more free bots: [github.com/amkabin](https://github.com/amkabin)
 
 ---
 
@@ -57,7 +57,7 @@
 
 ## 📦 Installation
 
-1. Download the package: `Hyper-Scalper for Mt5 by + sets '
+1. Download the package: `Hyper-Scalper for Mt5 by amkabin + sets`
 2. Open MT5 → `File` → `Open Data Folder`
 3. Copy `Mayor X Xtreme Protocol.ex5` into `MQL5/Experts/`
 4. Copy `Gold M1 Safe Set.set` into `MQL5/Presets/`
@@ -105,7 +105,7 @@ If you want to optimize the EA for your own broker's conditions, here are the te
 
 Backtest reports are included in the package:
 
-- 📄 **Full HTML Report:** `ReportTester-201833983.html`
+- 📄 **Full HTML Report:** `ReportTester-201833983html.png`
 - 📈 **Equity Graph:** `TesterGraphReport2026.07.27.png`
 - 📊 **Summary Charts:** `ReportTester-201833983.png`, `-holding.png`, `-hst.png`, `-mfemae.png`
 
@@ -143,13 +143,16 @@ Trading gold, forex, and other leveraged instruments carries a **high level of r
 
 ## 📜 License
 
-This Expert Advisor is distributed **FREE** for personal and commercial trading use.  
-Redistribution is permitted provided original credits and disclaimers are retained.
+Copyright © 2026 **amkabin**. **All Rights Reserved.**
+
+This Expert Advisor is provided **free of charge** for personal trading use only.  
+All intellectual property rights remain exclusively with the author. **Redistribution, resale, rebranding, reverse engineering, decompilation, or commercial repackaging of this software is strictly prohibited** without prior written permission from **amkabin**.
 
 ---
 
 ## 📬 Support & Community
 
+- 👤 **Author GitHub:** [github.com/amkabin](https://github.com/amkabin)
 - 🐛 **Bug Reports:** Open a [GitHub Issue](../../issues)
 
 ---
@@ -163,4 +166,5 @@ Built with ❤️ using **MQL5** for **MetaTrader 5**
 
 ---
 
-© 2026 @forexrobot5 — All rights reserved.
+**Last Updated:** 2026-07-27  
+© 2026 **amkabin** — All rights reserved.
